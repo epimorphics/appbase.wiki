@@ -12,3 +12,6 @@ Reusable foundation for java RDF applications that provide a web UI or web API o
 ## Index to documentation
 
    * [[Getting started]]
+   * [[Configuration]]
+   * [[Templates and data access]]
+
