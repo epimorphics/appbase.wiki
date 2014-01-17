@@ -2,7 +2,7 @@
 
 Appbase provides an abstraction and set of conventions for access to RDF data sources to make them easier to present via a scripting templates.
 
-For information on configuring a velocity engine to render templates see [[AppBase/Configuration]].
+For information on configuring a velocity engine to render templates see [[Configuration]].
 
 ## Template environment
 
