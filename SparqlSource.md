@@ -50,4 +50,4 @@ Method | Meaning
 `boolean isUpdateable()` | Return true of the source supports update
 `update(UpdateRequest update)` | Perform a sparql update
 `DatasetAccessor getAccessor()` | Return a dataset accessor for graph level update to this source
-`PrefixMapping getPrefixes()` | Return a set of prefix mappings to use with this source. May be default or app wide mappings specified by a PrefixService
+`PrefixMapping getPrefixes()` | Return a set of prefix mappings to use with this source. By default these will be app wide mappings specified by a PrefixService but specific sources may override that
