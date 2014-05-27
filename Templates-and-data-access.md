@@ -51,8 +51,6 @@ This gives a predictable prefix environment which the appbase internals can rely
 
 The core internal abstraction for RDF data sources is `SparqlSource` which provides methods for running select, describe and construct queries.
 
-Note that appbase is currently targeted at read-only applications, extending SparqlSource to include access to updates could be done in the future.
-
 Implementations of SparqlSource currently provide for memory based datasets, TDB datasets and remote SPARQL endpoints (e.g. Fuseki).
 
     ssource              = com.epimorphics.appbase.data.impl.FileSparqlSource
@@ -73,6 +71,14 @@ configures access to a remote SPARQL endpoint at the given URL.
     tsource.index        = /home/der/projects/data/test/text
 
 configures a local TDB data store with optional jena-text index.
+
+## Update access to SparqlSources
+
+SparqlSources also support update (`update(UpdateRequest)`) if `isUpdateable()` is true.
+
+A `DatasetAccessor` for graph level update may be available through `getAccessor()` but read-only sources will return null for this.
+
+The update handler and/or accessor will perform the necessary wrapping to handle the type of sources. So for in-memory sources locking is done, for TDB sources the accessor supports transactions, for remote sources a remote accessor or used.
 
 ## Wrapped data source: WSource
 
