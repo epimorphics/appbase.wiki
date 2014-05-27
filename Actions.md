@@ -90,7 +90,7 @@ Key | Meaning
 `@description` | Option text documenting the action
 `@timeout` | Timeout limit in milliseconds, if the action exceeds this it will be aborted and deemed to have failed
 `@trigger` | A regular expression, if this matches the name of an incoming event (see above) the action will be fired
-`@onError | An action to run if this action fails, can be a name of an action or an embedded JSON action specification
+`@onError` | An action to run if this action fails, can be a name of an action or an embedded JSON action specification
 
 All other keys in the JSON object (not starting with `@`) are treated as configuration values to be passed on to the action at run time. Run time parameters will be added to (and take precedence over) these static configuration values.
 
@@ -168,4 +168,7 @@ and
   }
 ```
 
+### Configuration file
+
+Each configuration file monitored and loaded by the ActionManager can contain a single Action specification object or an array of such objects.
 
