@@ -33,3 +33,18 @@ Method | Description
 `getSelectedResource(query)` | Return single resource found by a SPARQL query over the view
 `select(query)` | SPARQL query over the view returning a normal ResultSet
 `selectOne(query)` | SPARQL query over the view returning the first row from the ResultSet
+
+## ResourceViewFactory
+
+Provides a set of convenience methods for constructing ResourceViews from a SparqlSource
+
+Provides for subclasses of ResourceView (which should inherit from ResourceViewBase) which define what RDF view should be extracted (`class` in the API summary).
+
+Method | Summary
+---|---
+`getView(source, uri)` | Get default view, a describe
+`getView(source, uri, class)` | Get a ResourceView defined by the class
+`getViews(source, describe, select, class)` | Get a list of custom views by using the describe query to extract a set of descriptions then the select query to find the subset of those to return. 
+`getViews(source, describe, select)` | Get a list of custom views by using the describe query to extract a set of descriptions then the select query to find the subset of those to return. 
+`getViews(source, select, class) | Get a describe view for each resource that matches the select query
+`getViews(source, select) | Get a describe view for each resource that matches the select query
