@@ -16,7 +16,7 @@ To include app base in a project use:
     <dependency>
       <groupId>com.epimorphics</groupId>
       <artifactId>appbase</artifactId>
-      <version>0.0.1-SNAPSHOT</version>
+      <version>0.0.5</version>
     </dependency>
 
 ## web.xml
