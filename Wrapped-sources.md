@@ -1,7 +1,8 @@
+Wrapped sources provide convenience functions for access RDF data from templates. The wrapping simplifies the normal Jena API and provides some weak typing (especially allowing properties to be given using simple curie strings).
 
 ## Wrapped data source: WSource
 
-For use in UI templates the SparqlSource is normally wrapped by an instance of `WSource` which provides scripting-friendly convenience functions.
+For use in UI templates the SparqlSource can be wrapped by an instance of `WSource` which provides scripting-friendly convenience functions.
 
 To configure a wrapped source use something like:
 
