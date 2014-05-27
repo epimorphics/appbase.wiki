@@ -40,14 +40,14 @@ See Javadoc for definitive versions:
 
 Method | Meaning
 ---|---
-`ResultSet select(String query)` | Selector query, in-memory result set returned
-`ClosableResultSet streamableSelect(String query)` | Streamable query, keeps read transaction/lock open, must be safely closed
-`List<T> selectVar(String query, String varname, Class<T> cls)` | Query for set of `Literal`, `Resource` or `RDFNode` values for a single variable
-`Graph describe(String query)` | General describe query
-`Graph describeAll(String... uris)` | Fetch a description of a set of resources
-`Graph[] describeEach(String... uris)` | Fetch a description of a set of resources
-`Graph construct(String query)` | Construct query
-`boolean isUpdateable()` | Return true of the source supports update
+`select(String query)` | Selector query, in-memory result set returned
+`streamableSelect(String query)` | Streamable query, keeps read transaction/lock open, must be safely closed
+`selectVar(String query, String varname, Class<T> cls)` | Query for set of `Literal`, `Resource` or `RDFNode` values for a single variable
+`describe(String query)` | General describe query
+`describeAll(String... uris)` | Fetch a description of a set of resources
+`describeEach(String... uris)` | Fetch a description of each of a set of resources seperately
+`construct(String query)` | Construct query
+`isUpdateable()` | Return true of the source supports update
 `update(UpdateRequest update)` | Perform a sparql update
-`DatasetAccessor getAccessor()` | Return a dataset accessor for graph level update to this source
-`PrefixMapping getPrefixes()` | Return a set of prefix mappings to use with this source. By default these will be app wide mappings specified by a PrefixService but specific sources may override that
+`getAccessor()` | Return a dataset accessor for graph level update to this source
+`getPrefixes()` | Return a set of prefix mappings to use with this source. By default these will be app wide mappings specified by a PrefixService but specific sources may override that
