@@ -114,7 +114,7 @@ To include velocity rendering then configure a single velocity filter:
       <url-pattern>/*</url-pattern>
     </filter-mapping>
 
-This filter with try each app to see if it defines a VelocityRender component and if so will ask that to try rendering the request. If no renderer can handle the request the filter passes on down the filter chain. To configure a renderer in your app put something like the following in the configuration file:
+This filter will try each app to see if it defines a VelocityRender component and if so will ask that to try rendering the request. If no renderer can handle the request the filter passes on down the filter chain. To configure a renderer in your app put something like the following in the configuration file:
 
     # Configure a basic velocity
     velocity             = com.epimorphics.appbase.templates.VelocityRender
