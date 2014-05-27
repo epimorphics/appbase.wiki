@@ -16,7 +16,7 @@ This is not a full blown workflow engine.
 
 The interface for actions is:
 
-   JsonObject run(JsonObject parameters, ProgressMonitorReporter monitor)
+    JsonObject run(JsonObject parameters, ProgressMonitorReporter monitor)
 
 This passes in general and run specific configuration as a JSON object, runs the action recording progress in the given monitor and can return information on the run as another JSON object.
 
@@ -41,7 +41,7 @@ It is also possible to programmatically register actions with the ActionManager.
 
 The primary interface for running actions is:
 
-   ActionExecution runAction(Action action, JsonObject parameters)
+    ActionExecution runAction(Action action, JsonObject parameters)
 
 The given runtime parameters will augment and override any action configuration parameters passed to the Action's `run` interface. It is possible to specify the action by name and have the ActionManager locate it. It is also possible to pass in an external progress monitor for the action to report to.
 
@@ -63,5 +63,109 @@ Actions optionally support an `ActionTrigger` which matches events and determine
    
 ## Specifying actions
 
+Actions are configured by default using JSON syntax files. [This may be a mistake, the pain with JSON is that it doesn't allow comments, to be reviewed.]
+
+However, additional configuration options can be added by registering new `FactoryLet`s with the singleton `ActionFactory`.
+
+### Java action
+
+The simplest action is a direct call to some predefined java class that implements the `Action` interface. This is specified using:
+
+```
+  {
+    "@name" : "dummy",
+    "@javaclass" : "com.epimorphics.appbase.task.DummyAction"
+  }
+```
+
+The `@name` is the name by which the action can be referred to in other actions and when invoking an action by name. An action without a name only useful when it is nested as part of some larger action.
+
+### General action parameters
+
+Additional operation keys than can be configured on any action are:
+
+Key | Meaning
+---|---
+`@type` | The type of the action, `simple` (default), `sequence` or `parallel`
+`@description` | Option text documenting the action
+`@timeout` | Timeout limit in milliseconds, if the action exceeds this it will be aborted and deemed to have failed
+`@trigger` | A regular expression, if this matches the name of an incoming event (see above) the action will be fired
+`@onError | An action to run if this action fails, can be a name of an action or an embedded JSON action specification
+
+All other keys in the JSON object (not starting with `@`) are treated as configuration values to be passed on to the action at run time. Run time parameters will be added to (and take precedence over) these static configuration values.
+
+For example the test action `PrintAction` reports a message passed to it. So the action:
+
+```
+{
+   "@name" : "TestMessage",
+   "@javaclass" : "com.epimorphics.appbase.task.PrintAction",
+   "message" : "Default message"
+}
+```
+
+will report `Default message`.
+
+A more complex example might be:
+
+```
+{
+    "@name" : "testErrorTimeout",
+    "@javaclass" : "com.epimorphics.appbase.task.DummyAction",
+    "count" : 50,
+    "message" : "ping",
+    "@timeout" : 40,
+    "@onError" : {
+        "@javaclass" : "com.epimorphics.appbase.task.PrintAction",
+        "message" : "Timeout detected"
+    }
+  }
+```
+
+This calls the `DummyAction` test class passing in the message `ping` and count `50` (this test class with report the given message every 10ms up to the given count). If the action takes longer than 40ms (which this example will) then the `PrintAction` will be called with message `Timeout detected`.
+
+### Wrapped action
+
+An action can be created from to some existing action with additional or modified configuration parameters. For example:
+
+```
+{
+   "@name" : "TestMessage2",
+   "@base" : "TestMessage",
+   "message" : "New default message"
+}
+```
+
+A wrapped action calls the base action directly, it does not fire off a separate asynchronous thread.
+
+### Compound actions
+
+A variant on wrapped actions allows a set of base actions to be called in sequence or in parallel:
+
+```
+{
+    "@name" : "sequenceTest",
+    "@type" : "sequence",
+    "@actions" : [
+      {"@javaclass" : "com.epimorphics.appbase.task.PrintAction", "message" : "sequence 1"},
+      {"@javaclass" : "com.epimorphics.appbase.task.PrintAction", "message" : "sequence 2"},
+      {"@javaclass" : "com.epimorphics.appbase.task.PrintAction", "message" : "sequence 3"}
+    ]
+  }
+```
+
+and
+
+```
+{
+    "@name" : "parTest",
+    "@type" : "parallel",
+    "@actions" : [
+      {"@javaclass" : "com.epimorphics.appbase.task.PrintAction", "message" : "par 1"},
+      {"@javaclass" : "com.epimorphics.appbase.task.PrintAction", "message" : "par 2"},
+      {"@javaclass" : "com.epimorphics.appbase.task.PrintAction", "message" : "par 3"}
+    ]
+  }
+```
 
 
