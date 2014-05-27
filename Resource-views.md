@@ -16,15 +16,15 @@ Method | Description
 `getLabel(String lang)` | Pick a label in the given language if possible
 `getDescription()` `getDescription(lang)` | A description for the resource, chosen from a built in set of plausible description properties in the view
 `hasProperty(prop)` | True if this view of the resource contains a value for the property
-`hasResourceValue(prop, resource)` |True if this view of the resource contains a matching resource value for the property
+`hasResourceValue(prop,resource)` |True if this view of the resource contains a matching resource value for the property
 `getStringValue(prop)` | Return value for the property as a String (null if none)
-`getStringValue(prop, deflt)` | Return value for the property as a String (deflt if none)
+`getStringValue(prop,deflt)` | Return value for the property as a String (deflt if none)
 `getResourceValue(prop)` | Return value for a property as a plain resource
 `getResourceValues(prop)` | Return all resource values for the property
-`getIntValue(prop, ifAbsent)` | Get an integer value or return the ifAbsent default
+`getIntValue(prop,ifAbsent)` | Get an integer value or return the ifAbsent default
 `getLongValue(prop)` | Return property value as a Long or null
 `getDoubleValue(prop)`| Return property value as a Double or null
-`getBooleanValue(prop, ifAbsent )` | Get boolean value for peorpty
+`getBooleanValue(prop,ifAbsent )` | Get boolean value for peorpty
 `getTimestampValue(prop)` | Return value for property as a timestamp (converting xsd datetimes to Unix style longs)
 `getConnectedLiterals(path)` | Return literal values connected to the resource by the given path
 `getConnectedResource(path)` | Return resource values connected to the resource by the given path
@@ -45,6 +45,6 @@ Method | Summary
 `getView(source,uri)` | Get default view, a describe
 `getView(source,uri,class)` | Get a ResourceView defined by the class
 `getViews(source,describe,select,class)` | Get a list of custom views by using the describe query to extract a set of descriptions then the select query to find the subset of those to return. 
-`getViews(source, describe, select)` | Get a list of custom views by using the describe query to extract a set of descriptions then the select query to find the subset of those to return. 
-`getViews(source, select, class)` | Get a describe view for each resource that matches the select query
-`getViews(source, select)` | Get a describe view for each resource that matches the select query
+`getViews(source,describe,select)` | Get a list of custom views by using the describe query to extract a set of descriptions then the select query to find the subset of those to return. 
+`getViews(source,select,class)` | Get a describe view for each resource that matches the select query
+`getViews(source,select)` | Get a describe view for each resource that matches the select query
