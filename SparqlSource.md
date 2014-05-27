@@ -1,6 +1,10 @@
+The SparqlSource notion provides wrappers to hide the slight Jena API differences between memory, local TDB and remote sources. They arrange for suitable locking/transactions to be done transparently, which means that most of the methods return memory copies of data or a stream that must be safely closed in order to close the transaction/release the lock.
+
 ## SparqlSource
 
 The core internal abstraction for RDF data sources is `SparqlSource` which provides methods for running select, describe and construct queries.
+
+All locking 
 
 Implementations of SparqlSource currently provide for memory based datasets, TDB datasets and remote SPARQL endpoints (e.g. Fuseki).
 
