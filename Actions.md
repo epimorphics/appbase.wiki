@@ -31,10 +31,11 @@ Actions are normally defined using JSON configuration files and the ActionManage
 ```
 aman = com.epimorphics.appbase.tasks.ActionManager
 aman.directory         = /opt/dms/conf/actions
-aman.logFile           = /var/opt/dms/log/actions.log
-aman.traceDir          = /var/opt/dms/traces
-aman.scanInterval      = 4000
+aman.logFile            = /var/opt/dms/log/actions.log
+aman.traceDir           = /var/opt/dms/traces
+aman.scanInterval       = 4000
 #aman.productionMode    = true
+actionManager.scriptDir = src/test/actionApp/scripts
 ```
 
 It is also possible to programmatically register actions with the ActionManager.
@@ -167,6 +168,24 @@ and
     ]
   }
 ```
+
+### Shell script actions
+
+Actions can also specify shell scripts to invoke:
+
+```
+  {
+    "@name" : "helloScriptArgs",
+    "@type" : "script",
+    "@script" : "hello.sh",
+    "arg1" : "arg one",
+    "@args" : ["arg1", "arg2"]
+  },
+```
+
+The `@script` parameter specifies the name of the script file relative to the `scriptDir` directory specified in the ActionManager configuration.
+
+The `@args` parameter specifies how the parameters should be passed to the script. If the value is an array of parameter names then the value of the parameters will be passed as script command line arguments. If the value is `json` then a JSON encoding of the parameters will be passed as a single command line argument. If the value is `jsonRef` then a JSON encoding of the parameters will be saved to a temporary file and the name of that file passed as the single command line argument.
 
 ### Configuration file
 
