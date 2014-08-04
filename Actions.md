@@ -180,13 +180,16 @@ Actions can also specify shell scripts to invoke:
     "@type" : "script",
     "@script" : "hello.sh",
     "arg1" : "arg one",
-    "@args" : ["arg1", "arg2"]
+    "@args" : ["arg1", "arg2"],
+    "@env" : { "env-arg1" : "value" }
   },
 ```
 
 The `@script` parameter specifies the name of the script file relative to the `scriptDir` directory specified in the ActionManager configuration.
 
 The `@args` parameter specifies how the parameters should be passed to the script. If the value is an array of parameter names then the value of the parameters will be passed as script command line arguments. If the value is `json` then a JSON encoding of the parameters will be passed as a single command line argument. If the value is `jsonRef` then a JSON encoding of the parameters will be saved to a temporary file and the name of that file passed as the single command line argument.
+
+It is also possible to pass some (currently fixed) environment settings using the `@env` object.
 
 ### Configuration file
 
