@@ -51,6 +51,9 @@ The syntax of an app configuration file is pretty simple:
 
     # This is a comment line
 
+    # This adds a jar (or class) file to load path for discovery of components
+    load extension.jar
+
     # These line specify app-wide configuration values
     app.p1  = this is a string
     app.p2  = 42
@@ -97,6 +100,12 @@ will set some property on the component by calling a corresponding bean setter. 
 The values which can be set include the primitive values as above (string, integer, boolean) and a cross reference to another component (`$foo`) or to a java.util.List of components (`$foo,$bar`). The referenced components need to have been created higher up the configuration file (which is processed in order). Note that the type of the setter must match the value given for the configuration to work. In particular, you need different setters for assigning a single cross reference or assigning a list of cross references.
 
 If the component property corresponds to a file location that it can be useful to expand the `{webapp}` placeholder with the actual webapp location. This can be done by `AppConfig#expandFileLocation` or `ComponentBase#asFile`.
+
+A line of the form:
+
+    load file.jar
+
+will add the given jar file to the class loader for the config file processing. So any subsequent component definition lines can refer to class names in that jar.
 
 ## Handling web requests
 
